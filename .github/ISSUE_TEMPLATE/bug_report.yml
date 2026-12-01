@@ -1,0 +1,48 @@
+name: Bug
+description: Un problème dans VBS Player / Something wrong in VBS Player
+labels: [bug, test]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Affichée en bas du menu des Réglages / Shown at the bottom of the Settings menu
+      placeholder: "2.0.0-alpha.77"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Système / System
+      options:
+        - Windows
+        - Mac Apple Silicon
+        - Mac Intel
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Machine et sorties vidéo / Computer and video outputs
+      placeholder: "MacBook Pro M2, 2 écrans HDMI, DeckLink Duo 2…"
+  - type: input
+    id: media
+    attributes:
+      label: Média concerné / Media involved
+      placeholder: "H.264 1080p50 .mp4, HAP Q 4K .mov…"
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui s'est passé / What happened
+      description: Ce que vous avez fait, ce que vous attendiez, ce qui s'est passé / What you did, what you expected, what happened
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Capture et rapport / Screenshot and report
+      description: |
+        Glissez ici une capture et le ZIP du rapport : Réglages › Diagnostic › Rapports de bug › Enregistrer le ZIP…
+        Drop a screenshot and the report ZIP here: Settings › Diagnostics › Bug reports › Save the ZIP…
+        Windows : %LOCALAPPDATA%\VideoBridgeSolutions\VBS Player\logs
+        Mac : ~/Library/Application Support/VideoBridgeSolutions/VBS Player/logs
